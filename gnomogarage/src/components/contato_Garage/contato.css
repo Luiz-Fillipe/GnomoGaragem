@@ -16,6 +16,7 @@
    FORMULÁRIO
 ========================= */
 .contato_form {
+    margin: 2rem;
     background-color: #DCDCDC;
     padding: 1.5rem;
     width: 320px;
@@ -31,6 +32,7 @@
     font-size: 1.1rem;
     font-weight: bold;
     color: #101010;
+    background-color: #DCDCDC;
 }
 
 /* INPUTS / SELECT / TEXTAREA */
@@ -44,6 +46,9 @@
     font-size: 0.75rem;
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
+}
+.arrow{
+    background-color: #3F3F41
 }
 
 .contato_form textarea {
@@ -84,7 +89,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: white;
+    color: #ffffff;
 }
 
 .select_display:hover {
@@ -102,8 +107,8 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: #878585;
-    color: rgb(255, 255, 255);
+    background-color: #DCDCDC;
+    color: rgb(6, 6, 6);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -116,21 +121,25 @@
 }
 
 .select_options li:hover {
-    background-color: #393939;
+    background-color: #DCDCDC;
 }
 
 /* =========================
    ÁREA DE INFORMAÇÕES
 ========================= */
 .contato_info {
-    color: white;
+    margin: 2rem;
+    color: rgb(255, 255, 255);
     max-width: 300px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 0.85rem;
+    background-color: #3F3F41;
 }
 
 .contato_info p {
     margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+    background-color: #3F3F41;
 }
 
 .contato_redes {
@@ -139,6 +148,7 @@
     margin-top: 1rem;
     font-size: 1.5rem;
     cursor: pointer;
+    background-color: #3F3F41;
 }
 
 /* =========================

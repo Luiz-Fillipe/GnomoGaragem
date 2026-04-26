@@ -5,22 +5,18 @@ import './App.css'
 import NavBar from './components/navBar_Garage/nav_Bar.jsx'
 import Contato from './components/contato_Garage/contato.jsx'
 import Rodape from './components/rodape_Garage/rodape.jsx'
+import Carrossel from './components/carrossel_Garage/carrossel.jsx'
+import Local from './components/local_Garage/local.jsx'
 
 function App() {
   return (
     <>
       <NavBar/>
-      <br/>
-      <br/>
-      <br/>
-      <AboutUs />
-      <br/>
-      <br/>
-      <br/>
-      <Contato/>
-      <br/>
-      <br/>
-      <br/>
+      <main>
+        <Carrossel/>
+        <AboutUs />
+        <Contato/>
+      </main>
       <Rodape/>
     </>
   )

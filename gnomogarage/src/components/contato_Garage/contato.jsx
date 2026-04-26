@@ -63,6 +63,7 @@ export default function Contato() {
 
                 {/* DROPDOWN CUSTOM */}
                 <div className="custom_select">
+                    
                     <div
                         className="select_display"
                         onClick={() => setOpen(!open)}
@@ -115,7 +116,6 @@ export default function Contato() {
                 <div className="contato_redes">
                     <span>📷</span>
                     <span>📘</span>
-                    <span>💬</span>
                 </div>
             </div>
         </section>

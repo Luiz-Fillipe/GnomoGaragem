@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo_Garage from "../../assets/logo_Garage(sem fundo).png";
+import logo_Garage from "../../assets/logo_Garage.png";
 import "./styles_navBar.css";
 export default function NavBar() {
     const [menuOpen, setMenuOpen] = useState(false);
