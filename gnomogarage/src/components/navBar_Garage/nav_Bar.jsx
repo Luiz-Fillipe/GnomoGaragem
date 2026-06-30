@@ -11,8 +11,8 @@ export default function NavBar() {
                 </a>
                 <div className={`buttons_navBar ${menuOpen ? "open" : ""}`}>
                     <a href="#sobre">Sobre nós</a>
-                    <a href="#localizacao">Localização</a>
                     <a href="#contato">Contate-nos</a>
+                    <a href="#localizacao">Localização</a>
                 </div>
                 <div className="menu" onClick={() => setMenuOpen(!menuOpen)}>
                     ☰

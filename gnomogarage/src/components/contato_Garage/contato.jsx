@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./contato.css";
 
 export default function Contato() {
+    const [status, setStatus] = useState("");
+
     const [formData, setFormData] = useState({
         nome: "",
         email: "",
@@ -25,9 +27,31 @@ export default function Contato() {
         setOpen(false);
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        console.log(formData);
+        setStatus("enviando");
+
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/novo-lead`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.ok) {
+                setStatus("sucesso");
+                setFormData({ nome: "", email: "", telefone: "", assunto: "", mensagem: "" });
+            } else {
+                setStatus("erro");
+            }
+        } catch (error) {
+            setStatus("erro");
+        }
     }
 
     return (
@@ -59,9 +83,9 @@ export default function Contato() {
                     placeholder="Telefone:"
                     value={formData.telefone}
                     onChange={handleChange}
+                    required
                 />
-
-                {/* DROPDOWN CUSTOM */}
+                
                 <div className="custom_select">
                     
                     <div
@@ -98,9 +122,12 @@ export default function Contato() {
                     onChange={handleChange}
                     required
                 />
+                {status === "enviando" && <p style={{color:"#aaa", fontSize:"0.8rem"}}>Enviando...</p>}
+                {status === "sucesso"  && <p style={{color:"green", fontSize:"0.8rem"}}>✅ Mensagem enviada! Entraremos em contato via WhatsApp.</p>}
+                {status === "erro"     && <p style={{color:"red", fontSize:"0.8rem"}}>❌ Erro ao enviar. Tente novamente.</p>}
 
-                <button type="submit" className="button_Env">
-                    Enviar
+                <button type="submit" className="button_Env" disabled={status === "enviando"}>
+                    {status === "enviando" ? "..." : "Enviar"}
                 </button>
             </form>
 
@@ -113,10 +140,6 @@ export default function Contato() {
                 <p>Email: gnomogarage@gmail.com</p>
                 <p>Whatsapp: +55 (48) 99930-0782</p>
 
-                <div className="contato_redes">
-                    <span>📷</span>
-                    <span>📘</span>
-                </div>
             </div>
         </section>
     );

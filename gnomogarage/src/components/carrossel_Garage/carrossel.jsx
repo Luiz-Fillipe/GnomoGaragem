@@ -18,15 +18,14 @@ export default function Carrossel(){
   const starX = useRef(0);
 
   const nextPhoto = () => setIndex((prev) => (prev + 1) % imagens.length);
-  const prevPhoto = () => setIndex((prev) => (prev - 1) % imagens.length);
+  const prevPhoto = () => setIndex((prev) => (prev - 1+ imagens.length) % imagens.length);
 
-  //Começo automatico
+
   useEffect(() => {
     const timer = setInterval(nextPhoto, 4000);
     return () => clearInterval(timer);
   }, []);
 
-  //Versão mobile
   function handleTouchStart(e){
     starX.current = e.touches[0].clientX;
   }

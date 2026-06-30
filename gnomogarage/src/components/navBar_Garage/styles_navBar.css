@@ -9,7 +9,6 @@ body {
     overflow-x: hidden;
 }
 
-/* HEADER / NAVBAR */
 .header_navBar {
     position: fixed;
     top: 0;
@@ -19,7 +18,7 @@ body {
     z-index: 1000;
 }
 
-/* CONTEÚDO DA NAVBAR */
+
 .nav_Bar {
     position: relative;
     display: flex;
@@ -33,7 +32,7 @@ body {
     padding: 0rem 2rem;
 }
 
-/* LOGO */
+
 .logoGarage {
     width: 5rem;
     height: 5rem;
@@ -51,7 +50,7 @@ body {
     filter: drop-shadow(0 0 2em #3F3F41);
 }
 
-/* LINKS DESKTOP */
+
 .buttons_navBar {
     display: flex;
     align-items: center;
@@ -68,7 +67,7 @@ body {
     text-decoration: underline;
 }
 
-/* MENU */
+
 .menu {
     display: none;
     font-size: 2rem;
@@ -77,7 +76,7 @@ body {
     background-color: #FFFFFF;
 }
 
-/* MOBILE */
+
 @media (max-width: 768px) {
     .nav_Bar {
         padding: 0rem 1rem;
