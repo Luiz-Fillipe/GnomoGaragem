@@ -1,58 +1,72 @@
 import { useEffect, useRef, useState } from "react";
 import "./carrossel.css";
-import ima_Ale from "../../assets/foto_Aleatoria.png";
-import ima_Ale2 from "../../assets/foto_Aleatoria_2.png";
-import ima_Ale3 from "../../assets/foto_Aleatoria_3.png";
-import ima_Ale4 from "../../assets/foto_Aleatoria_4.png";
-import ima_Ale5 from "../../assets/foto_Aleatoria_5.png";
-import ima_Ale6 from "../../assets/logo_Garage.png";
-import img_ALe7 from "../../assets/foto_Aleatoria_7.png";
+import ima_Ale from "../../assets/midias/img_Frente.png";
+import ima_Ale2 from "../../assets/midias/img_pose.png";
+import img_ALe3 from "../../assets/midias/img_teste.png";
+import vidGarageTrab from "../../assets/midias/video_Garagem_Traba.mp4";
+import vidGarage from "../../assets/midias/video_Garagem.mp4";
 
-export default function Carrossel(){
-
-  const imagens = [
-    ima_Ale, ima_Ale2, ima_Ale3, ima_Ale4, ima_Ale5, ima_Ale6, img_ALe7
+export default function Carrossel() {
+  const midias = [
+    { tipo: "video", src: vidGarage},
+    { tipo: "video", src: vidGarageTrab},
+    { tipo: "imagem", src: ima_Ale },
+    { tipo: "imagem", src: ima_Ale2 },
+    { tipo: "imagem", src: img_ALe3 },
   ];
-
+ 
   const [index, setIndex] = useState(0);
   const starX = useRef(0);
+  const videosRef = useRef([]);
 
-  const nextPhoto = () => setIndex((prev) => (prev + 1) % imagens.length);
-  const prevPhoto = () => setIndex((prev) => (prev - 1+ imagens.length) % imagens.length);
-
+  const nextPhoto = () => {
+    if (videosRef.current[index]) videosRef.current[index].pause();
+    setIndex((prev) => (prev + 1) % midias.length);
+  };
+  const prevPhoto = () => {
+    if (videosRef.current[index]) videosRef.current[index].pause();
+    setIndex((prev) => (prev - 1 + midias.length) % midias.length);
+  };
 
   useEffect(() => {
+    if (midias[index].tipo === "video") {
+      if (videosRef.current[index]) {
+        videosRef.current[index].currentTime = 0;
+        videosRef.current[index].play();
+      }
+      return;
+    }
+
     const timer = setInterval(nextPhoto, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [index]);
 
-  function handleTouchStart(e){
+  function handleTouchStart(e) {
     starX.current = e.touches[0].clientX;
   }
 
-  function handleTouchEnd(e){
+  function handleTouchEnd(e) {
     const endX = e.changedTouches[0].clientX;
     const diff = starX.current - endX;
-
     if (diff > 50) nextPhoto();
     if (diff < -50) prevPhoto();
   }
 
-  return(
+  return (
     <div className="carrossel" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-      <div className="slides" style={{transform: `translateX(-${index * 100}%)`}}>
-        {imagens.map((img, i) => (
-          <img key={i} src={img} alt={img} />
-        ))}
+      <div className="slides" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {midias.map((midia, i) => (
+          midia.tipo === "video" ? (<video key={i} ref={el => videosRef.current[i] = el} src={midia.src} autoPlay muted loop={false} playsInline/>): 
+          (<img key={i} src={midia.src} alt={`slide ${i}`} />)))}
       </div>
       <button className="butoAnterior" onClick={prevPhoto}>❮</button>
       <button className="butoProximo" onClick={nextPhoto}>❯</button>
-      
+
       <div className="dots">
-        {imagens.map((_, i) => (
-          <span key={i} className={i === index ? "active" : ""} onClick={() => setIndex(i)}/>
+        {midias.map((_, i) => (
+          <span key={i} className={i === index ? "active" : ""} onClick={() => setIndex(i)} />
         ))}
       </div>
     </div>
-  )
+  );
 }

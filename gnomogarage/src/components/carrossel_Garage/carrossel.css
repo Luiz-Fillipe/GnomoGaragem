@@ -15,7 +15,7 @@
 .slides img{
   width: 100%;
   height: 450px;
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -62,7 +62,18 @@
   background-color: purple;
 }
 
+.slides video {
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 @media (max-width: 768px){
+  .slides video {
+    height: 250px;
+  }
+
   .slides img {
     height: 250px;
   }
